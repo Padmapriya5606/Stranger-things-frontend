@@ -1,0 +1,363 @@
+/* Fonts handled in index.css */
+
+.wall-container {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    overflow-y: auto;
+    padding: 20px;
+    box-sizing: border-box;
+    /* Ensure scrollbar doesn't cover content */
+}
+
+/* The Rectangular Frame - Medium Size with Wallpaper */
+.wall-frame {
+    /* Hidden initially */
+    opacity: 0;
+    transform: translateY(20px) scale(0.95);
+    transition: opacity 1.5s ease-out, transform 1.5s ease-out;
+
+    /* FLoral Wallpaper Effect using CSS Gradients */
+    background-color: #f3e5ab;
+    /* Base cream color */
+    background-image:
+        radial-gradient(circle at 50% 50%, rgba(200, 150, 100, 0.2) 0%, transparent 60%),
+        /* Global Warmth */
+        radial-gradient(circle at 10% 20%, rgba(160, 82, 45, 0.15) 10px, transparent 15px),
+        /* Flowers */
+        radial-gradient(circle at 90% 80%, rgba(160, 82, 45, 0.15) 10px, transparent 15px),
+        radial-gradient(circle at 30% 70%, rgba(160, 82, 45, 0.1) 8px, transparent 12px),
+        linear-gradient(rgba(245, 230, 211, 0.8), rgba(245, 230, 211, 0.8));
+    /* Overlay to keep it pale */
+    background-size: 100% 100%, 150px 150px, 150px 150px, 150px 150px, 100% 100%;
+
+    border: 8px solid #4a3b2a;
+    /* Wood frame look */
+    padding: 2rem;
+    box-shadow:
+        0 20px 60px rgba(0, 0, 0, 0.8),
+        inset 0 0 50px rgba(0, 0, 0, 0.3);
+    border-radius: 60px;
+    /* Increased Curve as requested */
+    margin-bottom: 2rem;
+    max-width: 800px;
+    width: 90%;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Film Grain Texture Overlay */
+.wall-frame::before {
+    content: "";
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.7' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.05'/%3E%3C/svg%3E");
+    opacity: 0.3;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.wall-frame.visible {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
+
+.alphabet-wall {
+    position: relative;
+    width: 100%;
+    z-index: 2;
+}
+
+.wires {
+    position: absolute;
+    top: 20px;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    pointer-events: none;
+    opacity: 0.8;
+}
+
+/* Wires - thinner and sharper */
+.wires path {
+    stroke: #1a1a1a;
+    stroke-width: 3px;
+    filter: drop-shadow(0 1px 1px rgba(255, 255, 255, 0.1));
+}
+
+.letters-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 25px;
+    /* Reduced gap for compact medium look */
+    position: relative;
+    z-index: 2;
+}
+
+.letter-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 5px;
+    position: relative;
+}
+
+.char {
+    font-family: 'Brush Script MT', 'Courier New', cursive;
+    font-size: 2.8rem;
+    font-weight: 900;
+    color: #f0f0f0;
+    text-transform: uppercase;
+    margin-top: 5px;
+    text-shadow:
+        2px 2px 0px rgba(0, 0, 0, 0.8),
+        0 0 10px rgba(255, 255, 255, 0.2);
+    opacity: 0.95;
+    letter-spacing: 1px;
+}
+
+/* Bulbs - Colored Glass Look (Unlit) with Ambient Pulse */
+.bulb {
+    width: 30px;
+    height: 48px;
+    border-radius: 50% 50% 40% 40%;
+    border: 1px solid rgba(0, 0, 0, 0.2);
+    margin-bottom: -12px;
+    position: relative;
+    transition: all 0.05s ease-out;
+    /* Super fast transition for blinking */
+    box-shadow: inset -2px -2px 5px rgba(0, 0, 0, 0.2);
+    z-index: 5;
+    animation: ambientPulse 3s infinite alternate;
+    /* Subtle life */
+}
+
+@keyframes ambientPulse {
+    0% {
+        opacity: 0.8;
+        transform: scale(0.98);
+    }
+
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* Bulb Socket */
+.bulb::after {
+    content: '';
+    position: absolute;
+    top: -6px;
+    left: 8px;
+    width: 14px;
+    height: 8px;
+    background: #1a1a1a;
+    border-radius: 2px;
+}
+
+/* Base Colors (Unlit but Tinted) */
+.bulb-0 {
+    background: radial-gradient(circle at 30% 30%, #ffaaaa, #880000);
+}
+
+/* Redish Glass */
+.bulb-1 {
+    background: radial-gradient(circle at 30% 30%, #aaffaa, #008800);
+}
+
+/* Greenish Glass */
+.bulb-2 {
+    background: radial-gradient(circle at 30% 30%, #ffffaa, #888800);
+}
+
+/* Yellowish Glass */
+.bulb-3 {
+    background: radial-gradient(circle at 30% 30%, #aaccff, #000088);
+}
+
+/* Blueish Glass */
+
+/* ACTIVE STATES - SUPER BRIGHT GLOW BLOOM */
+.active .bulb-0 {
+    background: #ff5555;
+    /* Bright Red */
+    border-color: #ffaaaa;
+    box-shadow:
+        0 0 20px #ff0000,
+        0 0 60px #ff0000,
+        0 0 100px #ffaaaa,
+        0 0 150px #ff9999;
+    /* Massive bloom */
+    z-index: 20;
+    transform: scale(1.2);
+    /* Pop out more */
+}
+
+.active .bulb-1 {
+    background: #55ff55;
+    /* Bright Green */
+    border-color: #aaffaa;
+    box-shadow:
+        0 0 20px #00ff00,
+        0 0 60px #00ff00,
+        0 0 100px #aaffaa,
+        0 0 150px #99ff99;
+    z-index: 20;
+    transform: scale(1.2);
+}
+
+.active .bulb-2 {
+    background: #ffff55;
+    /* Bright Yellow */
+    border-color: #ffffaa;
+    box-shadow:
+        0 0 20px #ffff00,
+        0 0 60px #ffff00,
+        0 0 100px #ffffaa,
+        0 0 150px #ffff99;
+    z-index: 20;
+    transform: scale(1.2);
+}
+
+.active .bulb-3 {
+    background: #55aaff;
+    /* Bright Blue */
+    border-color: #aaccff;
+    box-shadow:
+        0 0 20px #0088ff,
+        0 0 60px #0088ff,
+        0 0 100px #aaccff,
+        0 0 150px #99ccff;
+    z-index: 20;
+    transform: scale(1.2);
+}
+
+/* Final Login Area - Below Frame */
+.final-login {
+    text-align: center;
+    z-index: 100;
+    background: rgba(10, 10, 10, 0.7);
+    padding: 20px 50px;
+    /* Thinner padding */
+    border-radius: 15px;
+    border: 1px solid rgba(231, 29, 54, 0.3);
+    backdrop-filter: blur(8px);
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+    margin-bottom: 20px;
+    /* Minimal bottom margin */
+    animation: slideUp 0.8s ease-out forwards;
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.welcome-text {
+    font-family: 'Benguiat ITC', 'Libre Baskerville', serif;
+    color: transparent;
+    -webkit-text-stroke: 1px #e71d36;
+    font-size: 3rem;
+    /* Scaled down */
+    text-shadow: 0 0 15px rgba(231, 29, 54, 0.8);
+    margin: 0 0 1rem 0;
+    letter-spacing: 4px;
+    font-weight: 700;
+}
+
+.st-button {
+    background: rgba(231, 29, 54, 0.15);
+    color: #fff;
+    border: 2px solid #e71d36;
+    padding: 12px 50px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    transition: all 0.3s ease;
+    box-shadow: 0 0 15px rgba(231, 29, 54, 0.3);
+    border-radius: 40px;
+}
+
+.st-button:hover {
+    background: #e71d36;
+    color: #fff;
+    box-shadow: 0 0 50px rgba(231, 29, 54, 0.8);
+    transform: scale(1.05);
+}
+
+/* CREATIVE EFFECT: Spores/Ash */
+.spores {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    background-image:
+        radial-gradient(2px 2px at 20px 30px, #fff, rgba(0, 0, 0, 0)),
+        radial-gradient(2px 2px at 40px 70px, #fff, rgba(0, 0, 0, 0)),
+        radial-gradient(2px 2px at 50px 160px, #fff, rgba(0, 0, 0, 0)),
+        radial-gradient(2px 2px at 90px 40px, #fff, rgba(0, 0, 0, 0)),
+        radial-gradient(2px 2px at 130px 80px, #fff, rgba(0, 0, 0, 0));
+    background-repeat: repeat;
+    background-size: 200px 200px;
+    animation: drift 20s linear infinite;
+    opacity: 0.3;
+    z-index: 0;
+}
+
+@keyframes drift {
+    0% {
+        background-position: 0 0;
+    }
+
+    100% {
+        background-position: 0 500px;
+    }
+}
+
+@media (max-width: 800px) {
+    .letters-grid {
+        gap: 15px;
+    }
+
+    .char {
+        font-size: 1.8rem;
+    }
+
+    .bulb {
+        width: 25px;
+        height: 40px;
+    }
+
+    .wall-frame {
+        padding: 1rem;
+    }
+
+    .final-login {
+        padding: 20px 30px;
+    }
+
+    .wires {
+        display: none;
+    }
+}
